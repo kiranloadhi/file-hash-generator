@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>File Hash Generator &amp; Integrity Checker</title>
+  <meta name="description" content="A cybersecurity mini project to generate cryptographic file hashes and verify file integrity, built with HTML, CSS and vanilla JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loadingScreen" class="loading-screen" aria-hidden="true">
+    <div class="loading-shield">
+      <svg viewBox="0 0 100 100" width="80" height="80" aria-hidden="true">
+        <path d="M50 5 L90 20 V50 C90 75 70 90 50 97 C30 90 10 75 10 50 V20 Z" fill="none" stroke="#F7F4D5" stroke-width="4"/>
+        <path class="loading-lock" d="M38 48 V38 a12 12 0 0 1 24 0 V48" fill="none" stroke="#D3968C" stroke-width="4" stroke-linecap="round"/>
+        <rect x="34" y="48" width="32" height="24" rx="4" fill="#D3968C"/>
+      </svg>
+    </div>
+    <p>Booting Secure Environment…</p>
+  </div>
+
+  <!-- ===================== FLOATING BACKGROUND ICONS ===================== -->
+  <div class="floating-icons" aria-hidden="true">
+    <span class="float-icon icon-shield" style="left:6%; animation-delay:0s;">🛡️</span>
+    <span class="float-icon icon-file" style="left:18%; animation-delay:2s;">📄</span>
+    <span class="float-icon icon-lock" style="left:32%; animation-delay:4s;">🔒</span>
+    <span class="float-icon icon-shield" style="left:48%; animation-delay:1s;">🛡️</span>
+    <span class="float-icon icon-file" style="left:64%; animation-delay:3s;">📄</span>
+    <span class="float-icon icon-lock" style="left:78%; animation-delay:5s;">🔒</span>
+    <span class="float-icon icon-shield" style="left:90%; animation-delay:2.5s;">🛡️</span>
+  </div>
+
+  <!-- ===================== TOAST CONTAINER ===================== -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="site-header">
+    <div class="nav-wrap">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🛡️</span>
+        <span class="brand-text">HashGuard</span>
+      </div>
+      <nav aria-label="Primary navigation">
+        <button class="nav-link" data-nav="landing">Home</button>
+        <button class="nav-link" data-nav="app">Hash Generator</button>
+        <button class="nav-link" data-nav="learn">Learn</button>
+        <button class="nav-link" data-nav="history">History</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== LANDING PAGE ===================== -->
+    <section id="landing" class="page page-active">
+      <div class="hero">
+        <div class="hero-text">
+          <h1>File Hash Generator &amp; <span class="accent">Integrity Checker</span></h1>
+          <p class="hero-sub">
+            A beginner-friendly cybersecurity tool that generates real cryptographic hashes
+            (SHA-256, SHA-384, SHA-512) for any file directly in your browser — and lets you verify
+            whether a file has been tampered with. 100% offline. 100% private. No data ever leaves your device.
+          </p>
+          <button id="startBtn" class="btn btn-primary btn-lg">🚀 Start Hash Generator</button>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 260 260" width="100%" height="100%">
+            <!-- Shield -->
+            <path d="M130 15 L225 45 V115 C225 175 185 215 130 245 C75 215 35 175 35 115 V45 Z"
+                  fill="rgba(10,51,35,0.85)" stroke="#839958" stroke-width="4"/>
+            <!-- File -->
+            <rect x="95" y="70" width="70" height="90" rx="6" fill="#F7F4D5" stroke="#0A3323" stroke-width="2"/>
+            <line x1="105" y1="90" x2="155" y2="90" stroke="#0A3323" stroke-width="3"/>
+            <line x1="105" y1="102" x2="155" y2="102" stroke="#0A3323" stroke-width="3"/>
+            <line x1="105" y1="114" x2="140" y2="114" stroke="#0A3323" stroke-width="3"/>
+            <!-- Lock -->
+            <g>
+              <rect x="108" y="150" width="44" height="34" rx="6" fill="#D3968C"/>
+              <path d="M116 150 v-12 a14 14 0 0 1 28 0 v12" fill="none" stroke="#D3968C" stroke-width="6"/>
+              <circle cx="130" cy="166" r="5" fill="#0A3323"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <p class="hero-desc">
+        HashGuard demonstrates the core cybersecurity concept of <strong>data integrity verification</strong>
+        using cryptographic hash functions. Upload any file, generate its digital fingerprint, and compare
+        it against a known-good hash to confirm the file hasn't been altered, corrupted, or tampered with.
+      </p>
+
+      <!-- Feature Cards -->
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure SHA Algorithms</h3>
+          <p>Uses the browser's native Web Crypto API to compute real SHA-256, SHA-384, and SHA-512 hashes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📂</div>
+          <h3>Drag &amp; Drop Upload</h3>
+          <p>Upload any file type — documents, images, videos, or archives — via drag and drop or file browser.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛡️</div>
+          <h3>Integrity Verification</h3>
+          <p>Compare two hashes instantly to confirm whether a file has been modified or corrupted.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📋</div>
+          <h3>Copy &amp; Download</h3>
+          <p>Copy the generated hash to your clipboard or download it as a neatly formatted text file.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== APP PAGE (HASH GENERATOR) ===================== -->
+    <section id="app" class="page">
+      <h2 class="section-title">Hash Generator</h2>
+      <p class="section-sub">Upload a file, choose an algorithm, and generate its cryptographic hash.</p>
+
+      <div id="alertArea" class="alert-area" aria-live="assertive"></div>
+
+      <div class="grid-2">
+        <!-- Upload Card -->
+        <div class="card upload-card">
+          <h3 class="card-title">📂 Upload File</h3>
+          <div id="dropZone" class="drop-zone" tabindex="0" role="button" aria-label="Drag and drop a file here, or press Enter to browse files">
+            <div class="drop-zone-icon">📁</div>
+            <p><strong>Drag &amp; drop</strong> your file here</p>
+            <p class="drop-zone-or">or</p>
+            <button id="browseBtn" class="btn btn-secondary" type="button">Browse File</button>
+            <input type="file" id="fileInput" hidden aria-label="File upload input" />
+          </div>
+
+          <div id="fileInfo" class="file-info hidden">
+            <h4>File Details</h4>
+            <ul>
+              <li><span>Name:</span> <strong id="fileName">—</strong></li>
+              <li><span>Size:</span> <strong id="fileSize">—</strong></li>
+              <li><span>Type:</span> <strong id="fileType">—</strong></li>
+              <li><span>Last Modified:</span> <strong id="fileModified">—</strong></li>
+            </ul>
+          </div>
+
+          <fieldset class="algo-select">
+            <legend>Select Hash Algorithm</legend>
+            <label class="radio-option">
+              <input type="radio" name="algorithm" value="SHA-256" checked />
+              <span>SHA-256 <em>(Default)</em></span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="algorithm" value="SHA-384" />
+              <span>SHA-384</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="algorithm" value="SHA-512" />
+              <span>SHA-512</span>
+            </label>
+          </fieldset>
+
+          <div class="btn-row">
+            <button id="generateBtn" class="btn btn-primary" type="button">⚙️ Generate Hash</button>
+            <button id="resetBtn" class="btn btn-outline" type="button">♻️ Reset</button>
+          </div>
+
+          <div id="loadingHash" class="loading-hash hidden">
+            <div class="spinner" aria-hidden="true"></div>
+            <span>Generating Secure Hash…</span>
+          </div>
+        </div>
+
+        <!-- Output Card -->
+        <div class="card output-card">
+          <h3 class="card-title">🔑 Generated Hash</h3>
+          <label for="hashOutput" class="visually-hidden">Generated hash output</label>
+          <textarea id="hashOutput" class="hash-output" readonly rows="4" placeholder="Your generated hash will appear here…"></textarea>
+
+          <div class="btn-row">
+            <button id="copyBtn" class="btn btn-secondary" type="button" disabled>📋 Copy</button>
+            <button id="downloadBtn" class="btn btn-secondary" type="button" disabled>⬇️ Download</button>
+          </div>
+
+          <div class="info-panel" id="infoPanel">
+            <h4>Hash Information</h4>
+            <ul>
+              <li><span>⚙️ Algorithm:</span> <strong id="infoAlgo">—</strong></li>
+              <li><span>📏 Hash Length:</span> <strong id="infoLength">—</strong></li>
+              <li><span>📦 File Size:</span> <strong id="infoSize">—</strong></li>
+              <li><span>⏱️ Processing Time:</span> <strong id="infoTime">—</strong></li>
+              <li><span>✅ Integrity Status:</span> <strong id="infoStatus">Not Verified</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Integrity Checker -->
+      <div class="card compare-card">
+        <h3 class="card-title">🛡️ Verify File Integrity</h3>
+        <p class="section-sub">Paste a known/original hash below and compare it with the generated hash above.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="compareGenerated">Generated Hash (Read Only)</label>
+            <textarea id="compareGenerated" class="hash-output" readonly rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="compareInput">Compare Hash (Paste Here)</label>
+            <textarea id="compareInput" class="hash-output" rows="3" placeholder="Paste the hash you want to compare…"></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button id="compareBtn" class="btn btn-primary" type="button">🔍 Compare</button>
+          <button id="clearCompareBtn" class="btn btn-outline" type="button">🧹 Clear</button>
+        </div>
+
+        <div id="compareResult" class="compare-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===================== LEARN PAGE ===================== -->
+    <section id="learn" class="page">
+      <h2 class="section-title">Learn About Hashing</h2>
+
+      <div class="card edu-card">
+        <h3 class="card-title">📘 What is a Hash?</h3>
+        <p>A hash is a fixed-length string of characters produced by feeding data through a mathematical
+          function called a hash algorithm. No matter how large or small the input file is, the output
+          (called a "digest" or "hash") is always a fixed size. Changing even a single bit in the input
+          file produces a completely different hash — this property makes hashes ideal for detecting
+          tampering or corruption.</p>
+      </div>
+
+      <div class="card edu-card">
+        <h3 class="card-title">📘 Why are Hashes Important?</h3>
+        <p>Hashes are used throughout cybersecurity: to verify downloaded software hasn't been tampered
+          with, to store passwords securely without saving the plain text, to detect duplicate files, and
+          to ensure data integrity during transmission over a network. If a file is altered — even
+          accidentally during a transfer — its hash will change, immediately revealing the problem.</p>
+      </div>
+
+      <div class="card edu-card">
+        <h3 class="card-title">📘 How File Integrity Works</h3>
+        <p>File integrity checking works by comparing two hashes: one generated from the original,
+          trusted file, and one generated from the file you currently have. If both hashes match exactly,
+          the file is confirmed to be identical to the original. If they differ in any way, the file has
+          been modified, corrupted, or is a different file entirely.</p>
+      </div>
+
+      <div class="card edu-card">
+        <h3 class="card-title">📘 Comparing Hash Algorithms</h3>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr><th>Algorithm</th><th>Output Size</th><th>Security Level</th><th>Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>MD5</td><td>128 bits</td><td>Broken / Insecure</td><td>Vulnerable to collision attacks; not for security use.</td></tr>
+              <tr><td>SHA-1</td><td>160 bits</td><td>Weak / Deprecated</td><td>Collision attacks demonstrated; avoid in new systems.</td></tr>
+              <tr><td>SHA-256</td><td>256 bits</td><td>Strong</td><td>Part of the SHA-2 family; widely used and recommended.</td></tr>
+              <tr><td>SHA-384</td><td>384 bits</td><td>Strong</td><td>Larger digest than SHA-256; used where extra margin is desired.</td></tr>
+              <tr><td>SHA-512</td><td>512 bits</td><td>Very Strong</td><td>Largest digest in this project; excellent collision resistance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>MD5 and SHA-1 are considered cryptographically broken because researchers have found ways to
+          create two different files with the same hash (a "collision"), defeating the purpose of
+          integrity checking. SHA-256 and SHA-512, part of the modern SHA-2 family, use larger digest
+          sizes and more complex internal rounds, making collisions computationally infeasible with
+          current technology — this is why they remain the recommended choice for security-critical
+          applications today.</p>
+      </div>
+
+      <div class="card edu-card tips-card">
+        <h3 class="card-title">💡 Security Tips</h3>
+        <ul id="tipsList" class="tips-list"></ul>
+      </div>
+    </section>
+
+    <!-- ===================== HISTORY PAGE ===================== -->
+    <section id="history" class="page">
+      <h2 class="section-title">Recent History</h2>
+      <p class="section-sub">Your last 5 generated hashes are stored locally in your browser (localStorage).</p>
+
+      <div class="btn-row">
+        <button id="clearHistoryBtn" class="btn btn-outline" type="button">🗑️ Clear All History</button>
+      </div>
+
+      <div id="historyList" class="history-list">
+        <p id="historyEmpty" class="empty-state">No hash history yet. Generate a hash to see it appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>🛡️ HashGuard — File Hash Generator &amp; Integrity Checker | BCA Cybersecurity Mini Project</p>
+    <p class="footer-sub">Built with HTML5, CSS3 &amp; Vanilla JavaScript · Runs 100% offline · No data leaves your device</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
